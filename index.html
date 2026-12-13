@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101b30">
+  <meta name="description" content="LOTTO AI LAB - 데이터 학습, 패턴 분석, 추천 기록">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>LOTTO AI LAB</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">◎</div><div><strong>LOTTO AI LAB</strong><small>RESEARCH & ANALYSIS</small></div></div>
+    <span id="engineBadge" class="badge pending">엔진 연결 대기</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">LOTTO AI LAB 8.0 · PWA</p>
+      <h1>데이터를 학습하고<br>패턴을 분석합니다.</h1>
+      <p class="sub">검증된 회차 데이터와 모델 기록을 관리하는 개인 로또 연구실</p>
+      <div class="hero-stats">
+        <div><strong id="roundCount">0</strong><span>학습 데이터 회차</span></div>
+        <div><strong id="numberCount">45</strong><span>분석 번호</span></div>
+        <div><strong id="modelStatus">대기</strong><span>AI 모델 상태</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">01 · DATA</p><h2>데이터 관리</h2></div><span id="dataStatus" class="badge pending">데이터 없음</span></div>
+      <p class="muted">Colab에서 만든 <code>lotto_history_1254.csv</code> 파일을 가져오세요. 파일은 이 기기의 브라우저 저장공간에 보관됩니다.</p>
+      <label class="upload">
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+        <span>＋ CSV 데이터 가져오기</span>
+      </label>
+      <div id="dataInfo" class="info-box">아직 데이터가 등록되지 않았습니다.</div>
+      <button id="clearData" class="button secondary" disabled>기기 데이터 삭제</button>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">02 · ANALYSIS</p><h2>패턴 분석</h2></div><span class="badge good">기초 분석</span></div>
+      <p class="muted">등록된 실제 CSV를 바탕으로 번호별 출현 횟수를 계산합니다. 이 통계는 과거 기록의 설명이며 미래 당첨을 예측한다는 뜻은 아닙니다.</p>
+      <div class="metric-row"><div><span>전체 누적 최다</span><strong id="topOverall">—</strong></div><div><span>최근 30회 최다</span><strong id="top30">—</strong></div><div><span>최근 100회 최다</span><strong id="top100">—</strong></div></div>
+      <div id="frequencyList" class="frequency-list"><p class="muted">데이터를 가져오면 분석 결과가 표시됩니다.</p></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">03 · AI ENGINE</p><h2>학습 및 추천</h2></div><span class="badge pending">연결 전</span></div>
+      <div class="notice"><strong>실제 AI 모델 연결이 필요합니다.</strong><p>현재 앱은 데이터 가져오기와 기초 통계를 실행합니다. LOTTO AI LAB 8.0의 HGB·RF·ET 학습 및 495개 특성 계산은 다음 단계에서 Python 분석 API와 연결합니다.</p></div>
+      <div class="button-row">
+        <button id="manualTrain" class="button primary" disabled>수동 학습 실행</button>
+        <button id="makePick" class="button secondary" disabled>추천 한 게임 생성</button>
+      </div>
+      <div id="trainingStatus" class="info-box">모델 엔진 연결 후 사용할 수 있습니다.</div>
+      <div id="recommendation" class="recommendation hidden"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">04 · EVIDENCE</p><h2>추천 및 검증 기록</h2></div></div>
+      <p class="muted">추천 생성 시점, 사용 데이터, 모델 버전, SHA-256 해시를 함께 저장하는 기능을 다음 단계에서 연결합니다.</p>
+      <div id="history" class="info-box">저장된 추천 기록이 없습니다.</div>
+    </section>
+
+    <footer>LOTTO AI LAB · 연구 및 통계 도구<br><small>모든 6/45 조합의 추첨 확률은 동일하며 당첨을 보장하지 않습니다.</small></footer>
+  </main>
+  <nav class="bottom-nav"><a href="#top">홈</a><a href="#data">데이터</a><a href="#analysis">분석</a><a href="#engine">AI 연구</a></nav>
+  <script src="app.js"></script>
+</body>
+</html>
